@@ -21,6 +21,11 @@ const $ = (id) => document.getElementById(id);
 const KEY_STORE_PREFIX = 'interviewsim.key.';
 const PROVIDER_STORE = 'interviewsim.provider';
 
+// Crafted inline marks (replace emoji for an editorial, on-brand feel).
+// MARK_IV = the assessor "aperture/crosshair" (ties to the radar). MARK_YOU = candidate.
+const MARK_IV = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="currentColor"/><path d="M12 1.6V4.5M12 19.5v2.9M1.6 12H4.5M19.5 12h2.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+const MARK_YOU = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.4" r="3.7" fill="currentColor"/><path d="M5 19.6c0-3.7 3.1-6.2 7-6.2s7 2.5 7 6.2" fill="currentColor"/></svg>';
+
 const INTERVIEW_PRESETS = [
   { label: 'SWE — New Grad', file: 'samples/preset-swe-newgrad.json' },
   { label: 'PM — Mid', file: 'samples/preset-pm-mid.json' },
@@ -365,7 +370,7 @@ async function finishInterview(client) {
 function renderPlanIntro(plan) {
   const chips = plan.competencies.map((c) => `<span class="comp-chip">${escapeHtml(c.name)}</span>`).join('');
   const node = elFromHtml(`<div class="chat-system">
-    <div class="sys-icon">🧭</div>
+    <div class="sys-mark">${MARK_IV}</div>
     <div><strong>Interview designed.</strong> Probing ${plan.competencies.length} competencies
       at <em>${escapeHtml(state.session.config.difficulty)}</em> difficulty:
       <div class="comp-chips">${chips}</div></div>
@@ -379,7 +384,7 @@ function appendInterviewer(turn, move) {
   const tag = move && move.mode === 'followup' ? '<span class="bubble-tag followup">follow-up</span>'
     : (move && move.mode === 'opening' ? '<span class="bubble-tag">opening</span>' : '');
   const node = elFromHtml(`<div class="msg interviewer">
-    <div class="avatar">🎤</div>
+    <div class="avatar">${MARK_IV}</div>
     <div class="bubble">
       <div class="bubble-meta">${escapeHtml(meta)} ${tag}</div>
       <div class="bubble-text">${escapeHtml(turn.text)}</div>
@@ -395,7 +400,7 @@ function appendCandidate(turn) {
       <div class="bubble-text">${escapeHtml(turn.text)}</div>
       <div class="eval-slot"></div>
     </div>
-    <div class="avatar you">🙂</div>
+    <div class="avatar you">${MARK_YOU}</div>
   </div>`);
   $('chatLog').appendChild(node); scrollChat();
 }
@@ -416,7 +421,7 @@ function attachEval(turn) {
 
 function addThinking(label) {
   const node = elFromHtml(`<div class="msg interviewer thinking-msg">
-    <div class="avatar">🎤</div>
+    <div class="avatar">${MARK_IV}</div>
     <div class="bubble"><div class="dots"><span></span><span></span><span></span></div>
       <span class="thinking-label">${escapeHtml(label)}</span></div>
   </div>`);
@@ -561,10 +566,8 @@ function showStage(name) {
 
 function showOverlayLoading(msg) {
   const o = $('overlay'); o.style.display = 'flex'; o.classList.remove('is-error');
-  $('overlayBody').innerHTML = `<div class="thinking-orb" aria-hidden="true">
-      <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="core"></div>
-    </div>
-    <p class="thinking-text">${escapeHtml(msg)}</p>
+  $('overlayBody').innerHTML = `<div class="loader" aria-hidden="true"><span class="loader-bar"></span></div>
+    <p class="loader-label">${escapeHtml(msg)}</p>
     <button id="overlayCancel" class="btn ghost small">Cancel</button>`;
   $('overlayCancel').addEventListener('click', cancel);
 }

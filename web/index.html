@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Interview Simulator</title>
   <meta name="description" content="BYOK AI mock-interview coach: an adaptive interviewer asks, follows up, scores per-competency, and gives you a radar feedback report." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='9' stroke='%232a3eae' stroke-width='1.8'/><circle cx='12' cy='12' r='3.2' fill='%232a3eae'/></svg>" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="logo" aria-hidden="true">🎯</span>
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 1.4V4.6M12 19.4v3.2M1.4 12H4.6M19.4 12h3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
       <div>
         <h1>AI Interview Simulator</h1>
         <p class="tagline">Configure a role → an AI runs an adaptive mock interview → get a scored radar report.</p>
@@ -123,30 +123,31 @@
 
         <!-- ---- empty / hero ---- -->
         <div id="stageHero" class="stage-panel hero">
-          <svg class="hero-art" viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="hgrad" cx="42%" cy="36%" r="72%">
-                <stop offset="0%" stop-color="#a9f3ff"/><stop offset="55%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#4f46e5"/>
-              </radialGradient>
-            </defs>
-            <g class="hero-radar">
-              <polygon points="120,30 198,84 168,156 72,156 42,84" fill="none" stroke="rgba(120,160,230,0.30)" stroke-width="1.2"/>
-              <polygon points="120,57 159,84 144,120 96,120 81,84" fill="none" stroke="rgba(120,160,230,0.22)" stroke-width="1"/>
-              <polygon class="hero-shape" points="120,44 182,82 150,140 86,134 60,86" fill="url(#hgrad)" fill-opacity="0.30" stroke="#4dddf1" stroke-width="2"/>
-              <circle cx="120" cy="44" r="4" fill="#7fe6f6"/><circle cx="182" cy="82" r="4" fill="#7fe6f6"/>
-              <circle cx="150" cy="140" r="4" fill="#7fe6f6"/><circle cx="86" cy="134" r="4" fill="#7fe6f6"/>
-              <circle cx="60" cy="86" r="4" fill="#7fe6f6"/>
+          <svg class="hero-art" viewBox="0 0 240 196" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g class="hero-grid" stroke="var(--line-2)" stroke-width="1">
+              <polygon points="120,28 194,82 166,169 74,169 46,82" fill="none"/>
+              <polygon points="120,67 157,94 143,138 97,138 83,94" fill="none"/>
+              <line x1="120" y1="106" x2="120" y2="28"/><line x1="120" y1="106" x2="194" y2="82"/>
+              <line x1="120" y1="106" x2="166" y2="169"/><line x1="120" y1="106" x2="74" y2="169"/>
+              <line x1="120" y1="106" x2="46" y2="82"/>
+            </g>
+            <polygon class="hero-shape" points="120,36 175,88 158,158 91,147 63,88"
+              fill="var(--accent-600)" fill-opacity="0.10" stroke="var(--accent-600)" stroke-width="2" stroke-linejoin="round"/>
+            <g fill="var(--accent-600)">
+              <circle class="hero-dot" cx="120" cy="36" r="3.4"/><circle class="hero-dot" cx="175" cy="88" r="3.4"/>
+              <circle class="hero-dot" cx="158" cy="158" r="3.4"/><circle class="hero-dot" cx="91" cy="147" r="3.4"/>
+              <circle class="hero-dot" cx="63" cy="88" r="3.4"/>
             </g>
           </svg>
           <div class="hero-eyebrow">Bring-your-own-key mock interviews</div>
-          <h2>Practice the interview.<br><span class="grad">See exactly where you stand.</span></h2>
+          <h2>Practice the interview.<br>See exactly <span class="hl">where you stand</span>.</h2>
           <p class="hero-sub">An AI interviewer asks role-specific questions, reads each answer, decides whether to dig
             deeper or move on, and adapts the difficulty. At the end you get a competency radar, model answers, and an
             exportable report.</p>
           <div class="hero-points">
-            <span class="hero-point">🧠 <b>Adaptive follow-ups</b></span>
-            <span class="hero-point">📊 <b>Per-competency radar</b></span>
-            <span class="hero-point">⚡ <b>Runs offline (demo)</b></span>
+            <span class="hero-point"><b>Adaptive follow-ups</b></span>
+            <span class="hero-point"><b>Per-competency radar</b></span>
+            <span class="hero-point"><b>Runs offline (demo)</b></span>
           </div>
           <p class="hero-cta">Fill in a role on the left and press <strong>Start interview</strong> — or pick the
             <strong>Demo — offline mock</strong> provider to try it with no key.</p>

@@ -42,10 +42,10 @@ export function radarSVG(opts = {}) {
     const rr = (R * ring) / rings;
     const poly = angles.map((a) => pt(cx, cy, rr, a));
     gridEls += polygon(poly, {
-      fill: ring === rings ? 'rgba(34,211,238,0.03)' : 'none',
-      stroke: 'var(--c-border-2, #36436b)',
+      fill: ring === rings ? 'rgba(42,62,174,0.025)' : 'none',
+      stroke: 'var(--line-2, #d5d8df)',
       'stroke-width': ring === rings ? 1.25 : 1,
-      'stroke-opacity': ring === rings ? 0.8 : 0.4,
+      'stroke-opacity': ring === rings ? 1 : 0.7,
     });
   }
 
@@ -53,7 +53,7 @@ export function radarSVG(opts = {}) {
   let spokes = '';
   angles.forEach((a) => {
     const [x, y] = pt(cx, cy, R, a);
-    spokes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--c-border-2,#36436b)" stroke-width="1" stroke-opacity="0.35" />`;
+    spokes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line-2,#d5d8df)" stroke-width="1" stroke-opacity="0.6" />`;
   });
   let ticks = '';
   for (let ring = 1; ring <= rings; ring += 1) {
@@ -70,7 +70,7 @@ export function radarSVG(opts = {}) {
   });
   const dataPoly = polygon(dataPts, {
     fill: 'url(#radarFill)',
-    stroke: 'var(--a-400, #4dddf1)',
+    stroke: 'var(--accent-600, #2a3eae)',
     'stroke-width': 2,
     'stroke-linejoin': 'round',
   });
@@ -80,8 +80,8 @@ export function radarSVG(opts = {}) {
   dataPts.forEach((p, i) => {
     const scored = items[i].score != null;
     dots += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${scored ? 4.5 : 3}" `
-      + `fill="${scored ? 'var(--a-300,#7fe6f6)' : 'var(--c-faint,#65729a)'}" `
-      + `stroke="#0a0f1e" stroke-width="1.5" class="radar-dot" />`;
+      + `fill="${scored ? 'var(--accent-600,#2a3eae)' : 'var(--ink-400,#9ca2b0)'}" `
+      + `stroke="#ffffff" stroke-width="1.5" class="radar-dot" />`;
   });
 
   // --- axis labels (name + score) ---
@@ -102,8 +102,8 @@ export function radarSVG(opts = {}) {
   return `<svg viewBox="0 0 ${W} ${H}" class="radar" role="img" aria-label="Competency radar chart">
   <defs>
     <radialGradient id="radarFill" cx="50%" cy="45%" r="65%">
-      <stop offset="0%" stop-color="rgba(34,211,238,0.42)" />
-      <stop offset="100%" stop-color="rgba(99,102,241,0.20)" />
+      <stop offset="0%" stop-color="rgba(42,62,174,0.20)" />
+      <stop offset="100%" stop-color="rgba(42,62,174,0.06)" />
     </radialGradient>
   </defs>
   <g class="radar-grid">${gridEls}${spokes}${ticks}</g>
